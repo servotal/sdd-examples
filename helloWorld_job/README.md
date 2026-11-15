@@ -116,6 +116,13 @@ From a container, use `-e PUSHGATEWAY_URL=http://host.docker.internal:9093`.
 docker compose -f monitoring/docker-compose.yml down
 ```
 
+To run 
+
+```bash
+CURRENT_ENV=local PUSHGATEWAY_URL=http://localhost:9093 uv run python -m helloworld_job hi
+CURRENT_ENV=local PUSHGATEWAY_URL=http://localhost:9093 uv run python -m helloworld_job bye
+```
+
 ## Tests
 
 Tests use the standard library `unittest` and run with pytest. They are self-contained:
