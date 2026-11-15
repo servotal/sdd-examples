@@ -1,0 +1,17 @@
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.git/
+.gitignore
+.env
+*.log
+operations.log*
+garbage/
+libs/
+monitoring/
+helloworld_api/test/
+helloworld_api/configs/example.*
+Dockerfile
+.dockerignore
+README.md

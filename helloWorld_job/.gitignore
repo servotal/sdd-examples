@@ -1,0 +1,44 @@
+# === Secrets — NEVER commit (see docs/job-standards.md §Security) ===
+.env
+.env_*
+*.env
+# All real per-environment configs contain API keys/secrets. Commit *.example only.
+configs/config.*.json
+configs/config.*.yaml
+configs/config.*.yml
+configs/kk.*.json
+configs/*.local.json
+!configs/*.example.*
+!configs/setup.yaml
+
+# === macOS / editors ===
+.DS_Store
+.idea/
+.vscode/
+.pycharm_plugin/
+*.swp
+*~
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# === Runtime output / data (logs, rotated logs, snapshots, runtime state) ===
+*.log
+operations.log*
+logs/
+snapshots/
+states/
+
+# === Bulky / legacy / dead code — not part of the job package ===
+*.zip
+k3sup-*
+garbage/
+mi_script.py
+
+# Stray artifact from test_base_command.py (relative ./test_states path)
+test_states/

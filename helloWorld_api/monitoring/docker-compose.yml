@@ -1,0 +1,31 @@
+# Local Prometheus + Grafana for helloworld_api.
+#   docker compose -f monitoring/docker-compose.yml up -d
+# Prometheus: http://localhost:9091   Grafana: http://localhost:3000 (admin / admin)
+# The app (gunicorn, port 9090) runs on the host; containers reach it via host.docker.internal.
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9091:9090"   # 9090 is taken by the app itself
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus-data:
+  grafana-data:

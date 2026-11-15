@@ -1,0 +1,42 @@
+# Local Pushgateway + Prometheus + Grafana for helloworld_job.
+#   docker compose -f monitoring/docker-compose.yml up -d
+# Pushgateway: http://localhost:9093   Prometheus: http://localhost:9092   Grafana: http://localhost:3001 (admin / admin)
+# Run the job against it:  PUSHGATEWAY_URL=http://localhost:9093 python -m helloworld_job hi
+# (the job in a container reaches the host at http://host.docker.internal:9093)
+# Host ports and project name differ from the api's monitoring stack (9091/3000) so both can run together.
+name: helloworld-job-monitoring
+
+services:
+  pushgateway:
+    image: prom/pushgateway:latest
+    ports:
+      - "9093:9091"
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9092:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - pushgateway
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus-data:
+  grafana-data:

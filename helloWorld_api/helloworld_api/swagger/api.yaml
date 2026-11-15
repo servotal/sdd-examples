@@ -1,0 +1,70 @@
+openapi: 3.0.1
+info:
+  title: api_helloworld_v1
+  description: This is an api server for helloworld.
+  version: 1.0.0
+externalDocs:
+  description: Find out more about Swagger
+  url: http://swagger.io
+servers:
+- url: /hello/v1.0
+paths:
+  /health:
+    get:
+      description: Service health. Only UP/DOWN; component details are not exposed here.
+      tags:
+      - Health
+      summary: Show service health
+      operationId: helloworld_api.api.health.get
+      responses:
+        200:
+          description: Service is UP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        503:
+          description: Service is DOWN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /auxiliar/version:
+    get:
+      description: Show version
+      tags:
+      - Auxiliar Version
+      summary: Show current version
+      operationId: helloworld_api.api.auxiliar.version
+      responses:
+        200:
+          $ref: '#/components/responses/Successful'
+        400:
+          $ref: '#/components/responses/InvalidData'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/Unexpected'
+components:
+  responses:
+    Successful:
+      description: Successful operation
+      content: {}
+    InvalidData:
+      description: Invalid request data supplied
+      content: {}
+    NotFound:
+      description: Not found
+      content: {}
+    Unexpected:
+      description: Unexpected Error
+      content: {}
+  schemas:
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN]
+      required:
+      - status

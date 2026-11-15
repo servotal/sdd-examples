@@ -1,0 +1,8 @@
+---
+dirs:
+  #  Relative to working directory
+  swagger: "swagger/"
+  states: states
+  persist: ../tmp/persist
+
+

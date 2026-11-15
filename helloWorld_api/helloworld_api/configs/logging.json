@@ -1,0 +1,79 @@
+{
+    "version": 1,
+    "disable_existing_loggers": false,
+
+    "formatters": {
+        "simple": {
+            "format2": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+            "format": "%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s",
+            "datefmt": "%Y-%m-%d %H:%M:%S"
+        },
+        "complete": {
+            "format2": "%(asctime)s - %(name)s - %(funcName)s - %(levelname)s - %(message)s",
+            "format": "%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s",
+            "datefmt": "%Y-%m-%d %H:%M:%S"
+        },
+        "ecs": {
+            "()": "ecs_logging.StdlibFormatter"
+        },
+        "log_file_format": {
+            "format": "[%(levelname)s] - %(asctime)s - %(name)s - : %(message)s in %(pathname)s:%(lineno)d",
+            "datefmt": "%Y-%m-%d %H:%M:%S"
+        },
+        "log_console_format" : {
+            "format": "[%(levelname)s]: %(message)s",
+            "datefmt": "%Y-%m-%d %H:%M:%S"
+        }
+    },
+
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "simple",
+            "stream": "ext://sys.stdout",
+            "level": "DEBUG"
+        },
+
+        "file_handler": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "DEBUG",
+            "formatter": "complete",
+            "filename": "operations.log",
+            "maxBytes": 10485760,
+            "backupCount": 20,
+            "encoding": "utf8"
+        },
+        "ecs_console": {
+            "class": "logging.StreamHandler",
+            "formatter": "ecs",
+            "level": "DEBUG",
+            "stream": "ext://sys.stdout"
+        }
+    },
+    "loggers": {
+        "logfile": {
+          "handlers": ["file_handler"],
+          "level": "DEBUG",
+          "propagate": false
+        },
+        "console": {
+          "handlers": ["console"],
+          "level": "DEBUG",
+          "propagate": false
+        },
+        "consoleandlogfile": {
+          "handlers": ["file_handler","console"],
+          "level": "DEBUG",
+          "propagate": false
+        },
+        "operations": {
+          "handlers": ["ecs_console"],
+          "level": "DEBUG",
+          "propagate": true
+        }
+    },
+    "root": {
+        "level": "DEBUG",
+        "handlers": ["file_handler"]
+    }
+}

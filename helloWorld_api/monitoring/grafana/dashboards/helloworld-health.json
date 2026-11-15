@@ -1,0 +1,44 @@
+{
+  "uid": "helloworld-health",
+  "title": "helloworld_api - Liveness / Readiness",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Liveness",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "app_liveness", "refId": "A"}],
+      "fieldConfig": {"defaults": {
+        "mappings": [{"type": "value", "options": {"1": {"text": "ALIVE", "color": "green"}, "0": {"text": "DOWN", "color": "red"}}}],
+        "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]},
+        "noValue": "NO DATA"}}
+    },
+    {
+      "id": 2, "type": "stat", "title": "Readiness",
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "app_readiness", "refId": "A"}],
+      "fieldConfig": {"defaults": {
+        "mappings": [{"type": "value", "options": {"1": {"text": "READY", "color": "green"}, "0": {"text": "NOT READY", "color": "red"}}}],
+        "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]},
+        "noValue": "NO DATA"}}
+    },
+    {
+      "id": 3, "type": "state-timeline", "title": "Health checks (1 = UP)",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 5},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "health_check_up", "legendFormat": "{{check}}", "refId": "A"}],
+      "fieldConfig": {"defaults": {
+        "mappings": [{"type": "value", "options": {"1": {"text": "UP", "color": "green"}, "0": {"text": "DOWN", "color": "red"}}}]}}
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Requests by status",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 13},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "sum by (status) (rate(http_requests_total[1m]))", "legendFormat": "{{status}}", "refId": "A"}]
+    }
+  ]
+}

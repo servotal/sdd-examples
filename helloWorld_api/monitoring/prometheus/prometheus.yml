@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: helloworld_api
+    metrics_path: /metrics
+    static_configs:
+      # App on the host. gunicorn: 9090; `python -m helloworld_api`: 8080 (see configs/config.<env>.yaml)
+      - targets: ["host.docker.internal:9090"]

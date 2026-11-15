@@ -1,0 +1,7 @@
+---
+dirs:
+  #  Relative to working directory
+  states: states
+  persist: ../tmp/persist
+
+

@@ -1,0 +1,16 @@
+[project]
+name = "helloworld-job"
+version = "1.0.0"
+description = "Hello World job: CLI job with hi/bye subcommands, YAML setup and ECS logging"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ecs-logging>=2.3.0",
+    "prometheus-client>=0.23.0",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

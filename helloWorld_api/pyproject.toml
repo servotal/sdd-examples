@@ -1,0 +1,19 @@
+[project]
+name = "helloworld-api"
+version = "1.0.0"
+description = "Hello World API: Connexion (ASGI) service with health, Prometheus metrics and Swagger UI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "connexion[swagger-ui,uvicorn]>=3.3.0",
+    "ecs-logging>=2.3.0",
+    "gunicorn>=27.0.0",
+    "httpx2>=2.16.0",
+    "prometheus-client>=0.23.0",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

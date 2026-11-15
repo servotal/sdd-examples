@@ -1,0 +1,23 @@
+---
+bitbucket:
+  host: some-hostname.com
+  auth: !CONF '${_config["username"]}:${_config["token1"]}'
+  user_name: some-username
+  user_mail: username@hostname.com
+  project: project-name
+  message: "Updated info"
+
+repos:
+  rules:
+    target_repo: data-rules
+    target_repo_url: !VAR https://${bitbucket.auth}@${bitbucket.host}/scm/${bitbucket.project}/${repos.rules.target_repo}.git
+    public_repo_url: !VAR https://${bitbucket.host}/projects/${bitbucket.project}/repos/${repos.rules.target_repo}/browse
+    target_repo_dir: !REF ../tmp/repos/${repos.rules.target_repo}
+    target_repo_branch: !ENV ${CURRENT_ENV}
+  results:
+    target_repo: !ENV data-results-${CURRENT_ENV}
+    target_repo_url: !VAR https://${bitbucket.auth}@${bitbucket.host}/scm/${bitbucket.project}/${repos.results.target_repo}.git
+    public_repo_url: !VAR https://${bitbucket.host}/projects/${bitbucket.project}/repos/${repos.results.target_repo}/browse
+    target_repo_dir: !VAR ../tmp/repos/${repos.results.target_repo}
+    target_repo_branch: !ENV ${CURRENT_ENV}
+
